@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Cab Booking System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="overlay">
+    <div class="card">
+
+        <h1>Smart Cab Booking</h1>
+        <p class="tagline">Fast • Safe • Reliable</p>
+
+        <!-- BOOK RIDE -->
+        <div class="section">
+            <h2>Book a Ride</h2>
+
+            <input id="passenger" type="text" placeholder="Passenger Name">
+
+            <select id="vip">
+                <option value="">VIP Customer?</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <select id="pickup">
+                <option value="">Pickup City</option>
+                <option>Sahiwal</option>
+                <option>Lahore</option>
+                <option>Multan</option>
+                <option>Faisalabad</option>
+                <option>Karachi</option>
+                <option>Islamabad</option>
+            </select>
+
+            <select id="drop">
+                <option value="">Drop City</option>
+                <option>Sahiwal</option>
+                <option>Lahore</option>
+                <option>Multan</option>
+                <option>Faisalabad</option>
+                <option>Karachi</option>
+                <option>Islamabad</option>
+            </select>
+
+            <button class="btn-primary" onclick="bookCab()">Book Cab</button>
+        </div>
+
+        <!-- PAYMENT -->
+        <div class="section">
+            <h2>Payment Method</h2>
+
+            <select id="payment">
+                <option value="">Choose Payment</option>
+                <option>Cash</option>
+                <option>Card</option>
+                <option>Wallet</option>
+            </select>
+
+            <button class="btn-secondary" onclick="confirmPayment()">Confirm Payment</button>
+        </div>
+
+        
+        <!-- ASSIGN DRIVER -->
+        <div class="section">
+            <h2>Assign Driver</h2>
+
+            <div class="drivers">
+                <div class="driver">
+                    <img src="https://i.pravatar.cc/80?img=12">
+                    <h3>Ali</h3>
+                    <p>Car: Corolla</p>
+                    <p>Rating: ★★★★☆</p>
+                    <button onclick="assignDriver('Ali')">Select</button>
+                </div>
+
+                <div class="driver">
+                    <img src="https://i.pravatar.cc/80?img=32">
+                    <h3>Sara</h3>
+                    <p>Car: Civic</p>
+                    <p>Rating: ★★★★★</p>
+                    <button onclick="assignDriver('Sara')">Select</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function bookCab() {
+        const passenger = document.getElementById("passenger").value;
+        const pickup = document.getElementById("pickup").value;
+        const drop = document.getElementById("drop").value;
+        const vip = document.getElementById("vip").value;
+
+        if (!passenger || !pickup || !drop || !vip) {
+            alert("Please fill all booking details!");
+            return;
+        }
+        if (pickup === drop) {
+            alert("Pickup and drop cannot be the same!");
+            return;
+        }
+
+        alert(`Cab booked successfully for ${passenger}!\nPickup: ${pickup}\nDrop: ${drop}\nVIP: ${vip}`);
+    }
+
+    function confirmPayment() {
+        const payment = document.getElementById("payment").value;
+        if (!payment) {
+            alert("Select a payment method!");
+            return;
+        }
+        alert(`Payment confirmed via ${payment}!`);
+    }
+
+    function assignDriver(driverName) {
+        alert(`Driver ${driverName} assigned successfully!\nEnjoy your ride!`);
+    }
+</script>
+
+</body>
+</html>
